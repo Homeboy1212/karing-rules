@@ -1,0 +1,75 @@
+{
+  "rules": [
+    {
+      "name": "01 Claude 必须代理",
+      "outbound": "currentSelected",
+      "switch": true,
+      "or": true,
+      "domain_suffix": [
+        "claude.ai",
+        "claude.com",
+        "anthropic.com",
+        "claudeusercontent.com"
+      ]
+    },
+    {
+      "name": "02 proxy.txt 海外域名代理",
+      "outbound": "currentSelected",
+      "switch": true,
+      "or": true,
+      "rule_set": [
+        "https://raw.githubusercontent.com/Homeboy1212/karing-rules/main/proxy.srs"
+      ]
+    },
+    {
+      "name": "03 局域网直连",
+      "outbound": "direct",
+      "switch": true,
+      "or": true,
+      "domain": [
+        "localhost"
+      ],
+      "domain_suffix": [
+        "local",
+        "lan"
+      ],
+      "ip_cidr": [
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "127.0.0.0/8",
+        "169.254.0.0/16"
+      ]
+    },
+    {
+      "name": "04 direct.txt 国内域名直连",
+      "outbound": "direct",
+      "switch": true,
+      "or": true,
+      "rule_set": [
+        "https://raw.githubusercontent.com/Homeboy1212/karing-rules/main/direct.srs"
+      ]
+    },
+    {
+      "name": "05 cncidr.txt 国内 IPv4 直连",
+      "outbound": "direct",
+      "switch": true,
+      "or": true,
+      "rule_set": [
+        "https://raw.githubusercontent.com/Homeboy1212/karing-rules/main/cncidr.srs"
+      ]
+    },
+    {
+      "name": "06 FINAL,PROXY 其余全部代理",
+      "outbound": "currentSelected",
+      "switch": true,
+      "or": true,
+      "domain_regex": [
+        ".+"
+      ],
+      "ip_cidr": [
+        "0.0.0.0/0"
+      ]
+    }
+  ]
+}

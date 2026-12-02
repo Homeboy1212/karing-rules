@@ -1,0 +1,42 @@
+{
+  "compiler": "sing-box version 1.14.7",
+  "srs_version": 2,
+  "date": "2026-12-02",
+  "excluded_ipv6_prefixes": 3493,
+  "iphone_runtime_test": "not yet performed for SRS version",
+  "files": {
+    "direct": {
+      "upstream_url": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt",
+      "upstream_sha256": "3c66b8236582d20ca43a06aa96649b26971a381366b985b0c50b59f1debe94bb",
+      "source_entries": 110256,
+      "srs_bytes": 438433,
+      "srs_sha256": "c5892a5f20822c06ac3905733f8597e8bf05da870e624517139501cd32e50cb5",
+      "roundtrip_semantic_equivalence": "passed"
+    },
+    "proxy": {
+      "upstream_url": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/proxy.txt",
+      "upstream_sha256": "1e4acc75a90b8e916959e724d18b59ae1cce0d6c682781d8fe9cebb72d6bf502",
+      "source_entries": 27291,
+      "srs_bytes": 165031,
+      "srs_sha256": "6f0ff92dd70aaeae6eed9ee277a27989b5716b0d3f7c2f29456156c7b87b2329",
+      "roundtrip_semantic_equivalence": "passed"
+    },
+    "cncidr": {
+      "upstream_url": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/cncidr.txt",
+      "upstream_sha256": "5b9110d1df21b221b0cd771cfae9a935e8bc4b529f7ab2a1a6baa583b17f58cc",
+      "source_entries": 6242,
+      "srs_bytes": 22764,
+      "srs_sha256": "99e18192d5f2b705f5c081f23f44d47a065e5fb4675e1fb2f26b4a9af4d0ed92",
+      "roundtrip_semantic_equivalence": "passed"
+    }
+  },
+  "routing_checks": {
+    "www.baidu.com": "DIRECT:direct.txt",
+    "claude.ai": "PROXY:Claude",
+    "api.anthropic.com": "PROXY:Claude",
+    "ipinfo.io": "PROXY:FINAL",
+    "unlisted-example.invalid": "PROXY:FINAL"
+  },
+  "core_config_check": "passed: all three local SRS loaded together",
+  "status": "Compilation, SRS v2 header, round-trip, routing and core-config checks passed"
+}
